@@ -114,7 +114,7 @@ const Day = styled.p`
   grid-area: day;
   margin: 0;
   color: ${color.text.default};
-  font: ${tokens.semantic.typography.label};
+  font: ${tokens.semantic.typography.labelMedium};
 
   ${fromSm} {
     font-weight: 700;

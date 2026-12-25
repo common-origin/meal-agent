@@ -721,7 +721,7 @@ function RecipeForm({
           </Stack>
 
           {ingredients.length > 0 && (
-            <List dividers spacing="comfortable">
+            <List dividers>
               {ingredients.map((ing, index) => (
                 <ListItem
                   key={index}
@@ -775,7 +775,7 @@ function RecipeForm({
           </Stack>
 
           {instructions.length > 0 && (
-            <List dividers spacing="comfortable">
+            <List dividers>
               {instructions.map((instruction, index) => (
                 <ListItem
                   key={index}
