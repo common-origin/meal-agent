@@ -294,7 +294,7 @@ export default function AddRecipePage() {
             Choose how you&apos;d like to add your recipe:
           </Typography>
 
-          <Box border="default" borderRadius="lg" bg="surface.raised" overflow="hidden">
+          <Box border="default" borderRadius="lg" bg="surface.raised" p="sm">
             <List>
               <ListItem
                 interactive

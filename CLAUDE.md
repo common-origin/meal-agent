@@ -28,11 +28,12 @@ The docs above are not kept in sync with the code. Confirmed discrepancies (as o
 
 - **Package manager is PNPM (v9+/v10+), not npm or yarn** — this is a PNPM monorepo (`apps/web`, `packages/utils`). Use `pnpm`, not `npm install`/`npx`.
 - **TypeScript strict mode, no `any`** (`tsconfig.json` has `strict: true`, and `lib/` has zero `any` usage today — keep it that way). Use `import type { ... }` for type-only imports (already the convention throughout `lib/`), not a plain `import`.
-- **Build UI from `@common-origin/design-system` components, styled with its tokens only.** (Paths are from the repo root: pnpm installs the package in `apps/web`, not the root.)
+- **Build UI from `@common-origin/design-system` components, styled with its tokens only.** Paths are from the repo root: pnpm installs the package in `apps/web`, not the root.
+  - Before any UI change, however small, call the `common-origin` skill. It has the workflow, and what follows is part of it.
   - Before choosing a component, read `apps/web/node_modules/@common-origin/design-system/COMPONENTS.md`, then the entries for the components you use.
   - Before choosing a token, read `apps/web/node_modules/@common-origin/design-system/TOKENS.md`, then the entries for the categories you use.
-  - The `common-origin` skill (`.claude/skills/common-origin`, a link into the installed package) has the full workflow. The link only resolves after `pnpm install`, so run that first in a new worktree. Those files always match the installed version; any component list written into a doc in this repo doesn't.
-- **`eslint` must report nothing from `@common-origin/*` rules.** Fix a finding with the token or component its message names. Where a raw value or native element is right, disable that one rule on that line, with the reason after `--`.
+  - The skill is a link into the installed package, so it always matches the version, but it only resolves after `pnpm install`: run that first in a new worktree.
+- **`eslint` must report nothing from `@common-origin/*` rules.** Fix a finding with the token or component its message names. Where a raw value or native element is right, disable only that rule, as narrowly as you can, with the reason after `--`.
 - Client components need `"use client"` (Next.js App Router, file-based routing).
 - Run `pnpm test` before assuming changes to `lib/` are safe. The suite is expected to be fully green (CI runs it as part of the required `build` check), so treat any failure as real.
 - **All new work goes through a PR — never commit directly to `main`.** Create a feature branch, push it, and open a PR with `gh pr create` even for small changes like a doc update. This applies to Claude Code sessions too.
