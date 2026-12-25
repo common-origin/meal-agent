@@ -13,8 +13,23 @@ import {
   setOptOut,
   track
 } from "@/lib/analytics";
+import { useHydrated } from "@/lib/client/useHydrated";
 
+/** The setting and the events are in localStorage, so they're read only once hydrated (see useHydrated). */
 export default function AnalyticsPage() {
+  if (useHydrated()) return <AnalyticsDashboard />;
+
+  return (
+    <Box as="main" p="2xl">
+      <Stack direction="column" gap="xl">
+        <Typography variant="h1">Analytics Dashboard</Typography>
+        <Typography color="subdued">Loading…</Typography>
+      </Stack>
+    </Box>
+  );
+}
+
+function AnalyticsDashboard() {
   const [optOut, setOptOutState] = useState(isOptedOut);
 
   useEffect(() => {
