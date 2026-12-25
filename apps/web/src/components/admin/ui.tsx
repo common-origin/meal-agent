@@ -143,7 +143,7 @@ export function BarRow({ label, value, bar }: { label: string; value: ReactNode;
 // Where the columns have room: from the medium breakpoint up. Beside the side navigation (large and up)
 // a section is still about as wide as the full-width page is at the medium breakpoint (~700px), so the
 // columns fit there too; only a phone falls back to label/value pairs.
-const COLUMNS_QUERY = `(min-width: ${tokens.base.breakpoint.md})`;
+const COLUMNS_QUERY = `(min-width: ${tokens.semantic.breakpoint.md})`;
 
 export interface Column<Row> {
   id: string;

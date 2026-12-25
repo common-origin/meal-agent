@@ -11,7 +11,7 @@ import { PageHeader } from "./PageHeader";
 import { AiAgent, CostAndQuotas, Database, Errors, Households, Overview, Status, Tools, WeeklyCycleSection } from "./sections";
 import { useMediaQuery } from "./useMediaQuery";
 
-const DESKTOP_QUERY = `(min-width: ${tokens.base.breakpoint.lg})`;
+const DESKTOP_QUERY = `(min-width: ${tokens.semantic.breakpoint.lg})`;
 
 /** Whether the screen is wide enough for the side navigation (see useMediaQuery for the server and no-matchMedia default). */
 const useIsDesktop = (): boolean => useMediaQuery(DESKTOP_QUERY);

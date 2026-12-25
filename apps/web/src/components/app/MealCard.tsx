@@ -62,6 +62,7 @@ const TitleLink = styled(Link)`
   ${stretchedControl}
 `;
 
+// eslint-disable-next-line @common-origin/prefer-component -- the title text itself, stretched over the card like TitleLink; Button would add its own height, padding and type
 const TitleButton = styled.button`
   padding: 0;
   border: 0;
@@ -72,15 +73,18 @@ const TitleButton = styled.button`
   ${stretchedControl}
 `;
 
+/** Lifts a control of the given height so it's centred on the title's (h5) first line. */
+const controlLift = (height: string) => `calc((1.75rem - ${height}) / 2)`;
+
 // Above the stretched title control; centres the 40px ⋮ on the title's first line
 const MenuSlot = styled.div`
   position: relative;
   z-index: 1;
   flex-shrink: 0;
-  margin-top: -0.375rem;
+  margin-top: ${controlLift(tokens.semantic.size.control.md)};
   /* Touch target: 44px on phones, as on the plan's cards */
-  @media (max-width: calc(${tokens.base.breakpoint.sm} - 0.02px)) {
-    margin-top: -0.5rem;
+  @media (max-width: calc(${tokens.semantic.breakpoint.sm} - 0.02px)) {
+    margin-top: ${controlLift(tokens.semantic.size.touchTarget)};
     & button {
       min-width: 44px;
       min-height: 44px;

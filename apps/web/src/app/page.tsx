@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Stack, Typography, Button, ResponsiveGrid, Box } from "@common-origin/design-system";
+import { Stack, Typography, Button, ResponsiveGrid, Box, tokens } from "@common-origin/design-system";
 import { track } from "@/lib/analytics";
 import { useAuth } from "@/components/auth/AuthProvider";
 
@@ -23,15 +23,14 @@ export default function HomePage() {
   }, [loading, user, router]);
 
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "24px",
-        paddingBottom: "64px",
-      }}
+    <Box
+      as="main"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      minHeight="100vh"
+      p="2xl"
+      style={{ paddingBottom: tokens.semantic.space[1600] }}
     >
       <Stack direction="column" gap="2xl">
         <Box
@@ -46,7 +45,7 @@ export default function HomePage() {
             <Typography variant="h1">Meal Agent</Typography>
             <Typography>Plan your week, get a shopping list, and order—all in one place.</Typography>
             
-            <div style={{ display: "flex", gap: "16px", justifyContent: "center", marginTop: "24px" }}>
+            <Box display="flex" justifyContent="center" gap="lg" mt="2xl">
               <Link href="/signup" style={{ textDecoration: "none" }}>
                 <Button variant="primary" size="large">
                   Get started
@@ -57,7 +56,7 @@ export default function HomePage() {
                   Sign in
                 </Button>
               </Link>
-            </div>
+            </Box>
           </Stack>
         </Box>
         <div style={{ maxWidth: "600px", margin: "0 auto", textAlign: "center" }} >
@@ -85,6 +84,6 @@ export default function HomePage() {
           </Typography>
         </div>
       </Stack>
-    </main>
+    </Box>
   );
 }

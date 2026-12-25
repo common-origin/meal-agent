@@ -93,7 +93,7 @@ export default function Header() {
       style={{
         position: "sticky",
         top: 0,
-        zIndex: 100,
+        zIndex: tokens.semantic.layer.sticky,
       }}
     >
       <Stack direction="row" alignItems="center" justifyContent="space-between" gap="lg">

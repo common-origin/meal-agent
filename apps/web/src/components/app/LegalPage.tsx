@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Stack, Typography } from "@common-origin/design-system";
+import { Stack, Typography, tokens } from "@common-origin/design-system";
 import Main from "@/components/app/Main";
 
 /** Who to write to about privacy, terms or deleting an account (#213). */
@@ -23,7 +23,8 @@ export function LegalSection({ title, children }: { title: string; children: Rea
 
 export function LegalList({ items }: { items: ReactNode[] }) {
   return (
-    <ul style={{ margin: 0, paddingLeft: "1.25em", display: "flex", flexDirection: "column", gap: "6px" }}>
+    // eslint-disable-next-line @common-origin/prefer-component -- bullets in running text; List is for rows of items and has no bulleted style
+    <ul style={{ margin: 0, paddingLeft: "1.25em", display: "flex", flexDirection: "column", gap: tokens.semantic.space[200] }}>
       {items.map((item, i) => (
         <li key={i}>
           <Typography variant="body">{item}</Typography>

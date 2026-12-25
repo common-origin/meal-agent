@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Stack, Typography, Button } from "@common-origin/design-system";
+import { Box, Stack, Typography, Button } from "@common-origin/design-system";
 import { 
   getEventCountByType, 
   getPlanMetrics, 
@@ -36,16 +36,11 @@ export default function AnalyticsPage() {
 
   if (optOut) {
     return (
-      <main style={{ padding: 24 }}>
+      <Box as="main" p="2xl">
         <Stack direction="column" gap="xl">
           <Typography variant="h1">Analytics Dashboard</Typography>
           
-          <div style={{
-            padding: "24px",
-            backgroundColor: "#f8f9fa",
-            borderRadius: "8px",
-            border: "1px solid #dee2e6"
-          }}>
+          <Box p="2xl" bg="color.fill.muted" borderRadius="lg" border="default">
             <Stack direction="column" gap="md">
               <Typography variant="h3">Analytics Disabled</Typography>
               <Typography variant="body">
@@ -55,9 +50,9 @@ export default function AnalyticsPage() {
                 Enable Analytics
               </Button>
             </Stack>
-          </div>
+          </Box>
         </Stack>
-      </main>
+      </Box>
     );
   }
 
@@ -68,7 +63,7 @@ export default function AnalyticsPage() {
   const swapMetrics = getSwapMetrics(30);
 
   return (
-    <main style={{ padding: 24 }}>
+    <Box as="main" p="2xl">
       <Stack direction="column" gap="xl">
         {/* Header */}
         <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -88,16 +83,11 @@ export default function AnalyticsPage() {
         </Typography>
 
         {/* Plan Metrics */}
-        <div style={{
-          padding: "16px",
-          backgroundColor: "#ffffff",
-          borderRadius: "8px",
-          border: "1px solid #dee2e6"
-        }}>
+        <Box p="lg" bg="surface.raised" borderRadius="lg" border="default">
           <Stack direction="column" gap="md">
             <Typography variant="h3">📋 Meal Planning (Last 30 Days)</Typography>
             
-            <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
+            <Stack direction="row" gap="2xl" wrap>
               <div style={{ flex: "1 1 150px" }}>
                 <Typography variant="small">Total Plans</Typography>
                 <Typography variant="h2">{planMetrics.totalPlans}</Typography>
@@ -122,62 +112,40 @@ export default function AnalyticsPage() {
                 <Typography variant="small">Conflict Rate</Typography>
                 <Typography variant="h2">{planMetrics.conflictRate.toFixed(2)}</Typography>
               </div>
-            </div>
+            </Stack>
           </Stack>
-        </div>
+        </Box>
 
         {/* Cost Optimization */}
-        <div style={{
-          padding: "16px",
-          backgroundColor: "#d4edda",
-          borderRadius: "8px",
-          border: "1px solid #c3e6cb"
-        }}>
+        <Box p="lg" bg="color.fill.success-muted" borderRadius="lg" border="success">
           <Stack direction="column" gap="md">
             <Typography variant="h3">💰 Cost Optimization</Typography>
             
-            <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
+            <Stack direction="row" gap="2xl" wrap>
               <div style={{ flex: "1 1 150px" }}>
                 <Typography variant="small">Total Savings</Typography>
-                <div style={{ color: "#155724" }}>
-                  <Typography variant="h2">
-                    ${costMetrics.totalSavings.toFixed(2)}
-                  </Typography>
-                </div>
+                <Typography variant="h2" color="success">${costMetrics.totalSavings.toFixed(2)}</Typography>
               </div>
               
               <div style={{ flex: "1 1 150px" }}>
                 <Typography variant="small">Avg Savings</Typography>
-                <div style={{ color: "#155724" }}>
-                  <Typography variant="h2">
-                    {costMetrics.avgSavingsPercent.toFixed(1)}%
-                  </Typography>
-                </div>
+                <Typography variant="h2" color="success">{costMetrics.avgSavingsPercent.toFixed(1)}%</Typography>
               </div>
               
               <div style={{ flex: "1 1 200px" }}>
                 <Typography variant="small">Top Method</Typography>
-                <div style={{ color: "#155724" }}>
-                  <Typography variant="h2">
-                    {costMetrics.topMethod.replace(/_/g, ' ')}
-                  </Typography>
-                </div>
+                <Typography variant="h2" color="success">{costMetrics.topMethod.replace(/_/g, ' ')}</Typography>
               </div>
-            </div>
+            </Stack>
           </Stack>
-        </div>
+        </Box>
 
         {/* Ingredient Reuse */}
-        <div style={{
-          padding: "16px",
-          backgroundColor: "#ffffff",
-          borderRadius: "8px",
-          border: "1px solid #dee2e6"
-        }}>
+        <Box p="lg" bg="surface.raised" borderRadius="lg" border="default">
           <Stack direction="column" gap="md">
             <Typography variant="h3">♻️ Ingredient Reuse</Typography>
             
-            <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
+            <Stack direction="row" gap="2xl" wrap>
               <div style={{ flex: "1 1 150px" }}>
                 <Typography variant="small">Total Reuses</Typography>
                 <Typography variant="h2">{reuseMetrics.totalReuses}</Typography>
@@ -192,7 +160,7 @@ export default function AnalyticsPage() {
                 <Typography variant="small">Packs Saved</Typography>
                 <Typography variant="h2">{reuseMetrics.totalPacksSaved}</Typography>
               </div>
-            </div>
+            </Stack>
             
             {reuseMetrics.topIngredients.length > 0 && (
               <div>
@@ -208,19 +176,14 @@ export default function AnalyticsPage() {
               </div>
             )}
           </Stack>
-        </div>
+        </Box>
 
         {/* Swap Behavior */}
-        <div style={{
-          padding: "16px",
-          backgroundColor: "#ffffff",
-          borderRadius: "8px",
-          border: "1px solid #dee2e6"
-        }}>
+        <Box p="lg" bg="surface.raised" borderRadius="lg" border="default">
           <Stack direction="column" gap="md">
             <Typography variant="h3">🔄 Meal Swaps</Typography>
             
-            <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
+            <Stack direction="row" gap="2xl" wrap>
               <div style={{ flex: "1 1 150px" }}>
                 <Typography variant="small">Total Swaps</Typography>
                 <Typography variant="h2">{swapMetrics.totalSwaps}</Typography>
@@ -230,7 +193,7 @@ export default function AnalyticsPage() {
                 <Typography variant="small">Per Plan</Typography>
                 <Typography variant="h2">{swapMetrics.avgSwapsPerPlan.toFixed(1)}</Typography>
               </div>
-            </div>
+            </Stack>
             
             {swapMetrics.topDays.length > 0 && (
               <div>
@@ -246,15 +209,10 @@ export default function AnalyticsPage() {
               </div>
             )}
           </Stack>
-        </div>
+        </Box>
 
         {/* Event Breakdown */}
-        <div style={{
-          padding: "16px",
-          backgroundColor: "#f8f9fa",
-          borderRadius: "8px",
-          border: "1px solid #dee2e6"
-        }}>
+        <Box p="lg" bg="color.fill.muted" borderRadius="lg" border="default">
           <Stack direction="column" gap="md">
             <Typography variant="h3">📊 Event Breakdown</Typography>
             
@@ -269,13 +227,13 @@ export default function AnalyticsPage() {
                 ))}
             </Stack>
           </Stack>
-        </div>
+        </Box>
 
         <Typography variant="small">
           💡 This detail is stored locally in your browser. 
           Clear your browser data or use the &quot;Clear Data&quot; button to delete it.
         </Typography>
       </Stack>
-    </main>
+    </Box>
   );
 }

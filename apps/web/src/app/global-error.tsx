@@ -1,5 +1,9 @@
 "use client";
 
+/* eslint-disable @common-origin/no-raw-spacing, @common-origin/prefer-component --
+   This page shows when the root layout itself has failed, so it can't rely on the design
+   system's components, styles or tokens: plain elements and literal values only. */
+
 import { useEffect } from "react";
 import { reportClientError } from "@/lib/telemetry/clientReport";
 

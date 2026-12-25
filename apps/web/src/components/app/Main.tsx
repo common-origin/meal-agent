@@ -13,8 +13,8 @@ export interface MainProps {
 }
 
 const StyledMain = styled.main<{ $maxWidth: string; $background?: string }>`
-  padding: 24px;
-  padding-bottom: 64px;
+  padding: ${tokens.semantic.space[600]};
+  padding-bottom: ${tokens.semantic.space[1600]};
   max-width: ${props => props.$maxWidth};
   margin: 0 auto;
   ${props => props.$background && `background: ${props.$background};`}
@@ -28,7 +28,7 @@ export default function Main({
   // Check if maxWidth is a breakpoint token or a custom value
   const isBreakpointToken = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'].includes(maxWidth as string);
   const maxWidthValue = isBreakpointToken 
-    ? tokens.base.breakpoint[maxWidth as BreakpointKey]
+    ? tokens.semantic.breakpoint[maxWidth as BreakpointKey]
     : maxWidth;
   
   return (

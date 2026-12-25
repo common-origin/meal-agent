@@ -224,7 +224,7 @@ export default function BudgetSummary({ weekPlan, budget, dayNames }: BudgetSumm
       {showDetails && (
         <Box bg="surface.raised" borderRadius="md" p="lg" border="default">
           <Stack direction="column" gap="md">
-            <Box style={{ marginBottom: '8px' }}>
+            <Box mb="sm">
               <Typography variant="h4">Daily cost breakdown</Typography>
             </Box>
             
@@ -238,8 +238,8 @@ export default function BudgetSummary({ weekPlan, budget, dayNames }: BudgetSumm
               {dailyCosts.map((dayCost, index) => (
                 <Box 
                   key={index}
+                  py="sm"
                   style={{ 
-                    padding: '8px 0',
                     borderBottom: index < dailyCosts.length - 1 ? tokens.semantic.border.default : 'none',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -272,10 +272,10 @@ export default function BudgetSummary({ weekPlan, budget, dayNames }: BudgetSumm
             
             {/* Price Source Summary */}
             {(livePriceCount > 0 || staticPriceCount > 0 || estimatedPriceCount > 0) && (
-              <Box bg="color.fill.muted" borderRadius="sm" p="md" style={{ marginTop: '8px' }}>
+              <Box bg="color.fill.muted" borderRadius="sm" p="md" mt="sm">
                 <Stack direction="column" gap="xs">
                   <Typography variant="small">Price sources:</Typography>
-                  <Box style={{ display: 'flex', flexDirection: 'row', gap: '12px', flexWrap: 'wrap' }}>
+                  <Box display="flex" flexWrap="wrap" gap="md">
                     {livePriceCount > 0 && (
                       <Typography variant="small" color="subdued">
                         {livePriceCount} meal{livePriceCount !== 1 ? 's' : ''} with live Coles pricing

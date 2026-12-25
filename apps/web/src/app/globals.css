@@ -45,6 +45,7 @@ a {
   width: 1px;
   height: 1px;
   padding: 0;
+  /* eslint-disable-next-line @common-origin/no-raw-spacing -- cancels the 1px box above, so it takes no room; not layout spacing */
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);

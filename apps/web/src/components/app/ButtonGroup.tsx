@@ -23,7 +23,7 @@ export default function ButtonGroup({
           left: 0,
           right: 0,
           backgroundColor: tokens.semantic.surface.base,
-          zIndex: 10,
+          zIndex: tokens.semantic.layer.sticky,
         }),
       }}
     >

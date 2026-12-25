@@ -294,58 +294,28 @@ export default function AddRecipePage() {
             Choose how you&apos;d like to add your recipe:
           </Typography>
 
-          <Stack direction="column" gap="md">
-            <button
-              onClick={() => changeMode('image')}
-              style={{
-                border: `1px solid ${tokens.semantic.color.border.input}`,
-                borderRadius: '8px',
-                padding: '24px',
-                backgroundColor: tokens.semantic.surface.raised,
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-            >
-              <Typography variant="h3">Upload Photo</Typography>
-              <Typography variant="body">
-                Take a photo of a recipe from a cookbook or magazine. AI will extract the recipe details for you.
-              </Typography>
-            </button>
-
-            <button
-              onClick={() => changeMode('url')}
-              style={{
-                border: `1px solid ${tokens.semantic.color.border.input}`,
-                borderRadius: '8px',
-                padding: '24px',
-                backgroundColor: tokens.semantic.surface.raised,
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-            >
-              <Typography variant="h3">Import from URL</Typography>
-              <Typography variant="body">
-                Paste a recipe URL from any website. AI will scrape and extract the recipe details.
-              </Typography>
-            </button>
-
-            <button
-              onClick={() => changeMode('manual')}
-              style={{
-                border: `1px solid ${tokens.semantic.color.border.input}`,
-                borderRadius: '8px',
-                padding: '24px',
-                backgroundColor: tokens.semantic.surface.raised,
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
-            >
-              <Typography variant="h3">Enter Manually</Typography>
-              <Typography variant="body">
-                Type in the recipe details yourself.
-              </Typography>
-            </button>
-        </Stack>
+          <Box border="default" borderRadius="lg" bg="surface.raised" overflow="hidden">
+            <List>
+              <ListItem
+                interactive
+                onClick={() => changeMode('image')}
+                primary="Upload photo"
+                secondary="Take a photo of a recipe from a cookbook or magazine. AI will extract the recipe details for you."
+              />
+              <ListItem
+                interactive
+                onClick={() => changeMode('url')}
+                primary="Import from URL"
+                secondary="Paste a recipe URL from any website. AI will scrape and extract the recipe details."
+              />
+              <ListItem
+                interactive
+                onClick={() => changeMode('manual')}
+                primary="Enter manually"
+                secondary="Type in the recipe details yourself."
+              />
+            </List>
+          </Box>
       </Stack>
     </Main>
   );
@@ -749,7 +719,7 @@ function RecipeForm({
           
           <Stack direction="column" gap="sm" alignItems="flex-start">
             <div>
-              <label style={{ display: 'block', marginBottom: '4px', fontSize: '14px', fontWeight: 500 }}>
+              <label style={{ display: 'block', marginBottom: tokens.semantic.space[100], fontSize: '14px', fontWeight: 500 }}>
                 Cooking step
               </label>
               <textarea
@@ -760,7 +730,7 @@ function RecipeForm({
                 rows={3}
                 style={{ 
                   width: '100%',
-                  padding: '8px 12px',
+                  padding: `${tokens.semantic.space.inset.sm} ${tokens.semantic.space.inset.md}`,
                   borderRadius: '4px',
                   border: `1px solid ${tokens.semantic.color.border.input}`,
                   fontSize: '14px',

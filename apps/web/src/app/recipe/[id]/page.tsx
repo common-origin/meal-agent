@@ -54,7 +54,7 @@ const stepNumberStyle: React.CSSProperties = {
 
 const metadataContainerStyle: React.CSSProperties = {
   display: 'flex',
-  gap: '12px',
+  gap: tokens.semantic.space[300],
   alignItems: 'center',
   flexWrap: 'wrap',
 };
@@ -255,7 +255,7 @@ export default function RecipePage({ params }: RecipePageProps) {
   const isAIGenerated = recipe.id.startsWith("custom-ai-");
 
   return (
-    <Main maxWidth={tokens.base.breakpoint.md}>
+    <Main maxWidth={tokens.semantic.breakpoint.md}>
       <Stack direction="column" gap="xl">
         {/* Back button and favorite */}
         <Stack direction="row" justifyContent="space-between" alignItems="center">
