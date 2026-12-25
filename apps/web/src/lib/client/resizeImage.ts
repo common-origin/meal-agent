@@ -52,6 +52,7 @@ export async function resizeImageForUpload(file: File): Promise<File> {
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Canvas 2D context unavailable');
       // JPEG has no alpha: paint transparent areas (e.g. PNG screenshots) white, not black.
+      // eslint-disable-next-line @common-origin/no-raw-color -- a pixel colour in the uploaded photo, not UI: it mustn't follow the theme
       context.fillStyle = '#fff';
       context.fillRect(0, 0, width, height);
       context.drawImage(bitmap, 0, 0, width, height);

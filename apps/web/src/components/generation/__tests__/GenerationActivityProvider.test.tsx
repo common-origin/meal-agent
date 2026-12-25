@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import { Button } from '@common-origin/design-system';
 import { act, render, renderHook, screen } from '@testing-library/react';
 import { GenerationActivityProvider, useGenerationActivity } from '../GenerationActivityProvider';
 
@@ -42,9 +43,9 @@ describe('GenerationActivityProvider', () => {
     function SignOutButton() {
       const { isGenerationInProgress, beginGeneration } = useGenerationActivity();
       return (
-        <button disabled={isGenerationInProgress} onClick={beginGeneration}>
+        <Button disabled={isGenerationInProgress} onClick={beginGeneration}>
           Sign out
-        </button>
+        </Button>
       );
     }
 

@@ -20,7 +20,7 @@ Retired as of #35, don't recreate:
 
 The docs above are not kept in sync with the code. Confirmed discrepancies (as of 2026-09-25):
 
-- **Design system version**: `.github/archive/PROJECT_INSTRUCTIONS.md` (archived, not current) and `DESIGN_SYSTEM_MIGRATION.md` say v1.14.0 — actual installed version in `apps/web/package.json` is `^3.0.0` as of 2026-10-25 and moves via Dependabot regularly. `DEVELOPMENT.md` was rewritten as part of #35 to point at `package.json` instead of stating a version, precisely to stop this from recurring there. Always check `package.json` directly, not prose in any doc, for the real version.
+- **Design system version**: `.github/archive/PROJECT_INSTRUCTIONS.md` (archived, not current) and `DESIGN_SYSTEM_MIGRATION.md` say v1.14.0 — the installed version in `apps/web/package.json` is several majors later and moves regularly. `DEVELOPMENT.md` was rewritten as part of #35 to point at `package.json` instead of stating a version, precisely to stop this from recurring there. Always check `package.json` directly, not prose in any doc, for the real version.
 - **Gemini model names**: since #83 the only source of truth is `apps/web/src/lib/ai/models.ts` (every AI call goes through `runAiTask` in `lib/ai/run.ts`). `.github/archive/PROJECT_INSTRUCTIONS.md` (archived, not current) still says `gemini-2.0-flash-exp`; ignore it. If `ARCHITECTURE.md`'s task table ever disagrees with `models.ts`, `models.ts` is right.
 - **Scheduling**: `schedule.ts` is still just client-side "plan your week" reminder logic. There is no server-side cron for the product (no Vercel cron config; the only scheduled GitHub workflow is `.github/workflows/uptime.yml`, the health-check heartbeat for the admin dashboard, #248) — don't assume "scheduling" mentioned in docs implies real scheduling infrastructure exists. Tracked in issue #4. (The ICS calendar export this bullet used to also flag as missing now exists — see `apps/web/src/app/api/plan/ics/[token]/route.ts`, issue #3, merged.)
 
@@ -28,7 +28,12 @@ The docs above are not kept in sync with the code. Confirmed discrepancies (as o
 
 - **Package manager is PNPM (v9+/v10+), not npm or yarn** — this is a PNPM monorepo (`apps/web`, `packages/utils`). Use `pnpm`, not `npm install`/`npx`.
 - **TypeScript strict mode, no `any`** (`tsconfig.json` has `strict: true`, and `lib/` has zero `any` usage today — keep it that way). Use `import type { ... }` for type-only imports (already the convention throughout `lib/`), not a plain `import`.
-- **Use `@common-origin/design-system` components instead of custom CSS/components** where a suitable component exists — check `apps/web/package.json` for the actual installed version and https://common-origin-design-system.vercel.app/ for its current docs, not any component list written into a doc in this repo (every one found so far has gone stale).
+- **Build UI from `@common-origin/design-system` components, styled with its tokens only.** Paths are from the repo root: pnpm installs the package in `apps/web`, not the root.
+  - Before any UI change, however small, call the `common-origin` skill. It has the workflow, and what follows is part of it.
+  - Before choosing a component, read `apps/web/node_modules/@common-origin/design-system/COMPONENTS.md`, then the entries for the components you use.
+  - Before choosing a token, read `apps/web/node_modules/@common-origin/design-system/TOKENS.md`, then the entries for the categories you use.
+  - The skill is a link into the installed package, so it always matches the version, but it only resolves after `pnpm install`: run that first in a new worktree.
+- **`eslint` must report nothing from `@common-origin/*` rules.** Fix a finding with the token or component its message names. Where a raw value or native element is right, disable only that rule, as narrowly as you can, with the reason after `--`.
 - Client components need `"use client"` (Next.js App Router, file-based routing).
 - Run `pnpm test` before assuming changes to `lib/` are safe. The suite is expected to be fully green (CI runs it as part of the required `build` check), so treat any failure as real.
 - **All new work goes through a PR — never commit directly to `main`.** Create a feature branch, push it, and open a PR with `gh pr create` even for small changes like a doc update. This applies to Claude Code sessions too.

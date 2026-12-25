@@ -3,7 +3,7 @@
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Box, Button, Stack, TextField, Typography, tokens } from '@common-origin/design-system';
+import { Box, Button, Stack, TextField, Typography } from '@common-origin/design-system';
 import { createClient } from '@/lib/supabase/client';
 import { getSiteUrl, isSafeRedirectPath } from '@/lib/utils/url';
 import { getAuthErrorMessage } from '@/lib/auth/authErrorMessages';
@@ -86,15 +86,7 @@ function SignupForm({ redirectTo, pending = false }: SignupFormProps) {
 
   if (success) {
     return (
-      <Box
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '24px',
-        }}
-      >
+      <Box display="flex" alignItems="center" justifyContent="center" minHeight="100vh" p="2xl">
         <Box bg="surface.raised" border="default" borderRadius="lg" p="xl" style={{ maxWidth: '400px', width: '100%' }}>
           <Stack direction="column" gap="lg">
             <Typography variant="h2">Check your email</Typography>
@@ -121,15 +113,7 @@ function SignupForm({ redirectTo, pending = false }: SignupFormProps) {
   }
 
   return (
-    <Box
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px',
-      }}
-    >
+    <Box display="flex" alignItems="center" justifyContent="center" minHeight="100vh" p="2xl">
       <Box bg="surface.raised" border="default" borderRadius="lg" p="xl" style={{ maxWidth: '400px', width: '100%' }}>
         <Stack direction="column" gap="lg">
           <Stack direction="column" gap="sm">
@@ -158,10 +142,10 @@ function SignupForm({ redirectTo, pending = false }: SignupFormProps) {
             {loading ? 'Signing up...' : 'Continue with Google'}
           </Button>
 
-          <Box style={{ display: 'flex', alignItems: 'center', width: '100%', gap: '8px' }}>
-            <Box style={{ flex: 1, height: '1px', backgroundColor: tokens.semantic.color.border.default }} />
+          <Box display="flex" alignItems="center" width="100%" gap="sm">
+            <Box borderTop="default" style={{ flex: 1 }} />
             <Typography color="subdued">or</Typography>
-            <Box style={{ flex: 1, height: '1px', backgroundColor: tokens.semantic.color.border.default }} />
+            <Box borderTop="default" style={{ flex: 1 }} />
           </Box>
 
           <form onSubmit={handleMagicLinkSignUp}>

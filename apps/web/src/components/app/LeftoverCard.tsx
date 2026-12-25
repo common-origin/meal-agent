@@ -1,6 +1,6 @@
 "use client";
 
-import { Stack, Typography, Box, ChipGroup } from "@common-origin/design-system";
+import { Stack, Typography, Box, ChipGroup, tokens } from "@common-origin/design-system";
 
 export type LeftoverCardProps = {
   originalRecipeTitle: string;
@@ -28,7 +28,7 @@ export default function LeftoverCard({
         style={{
           opacity: 0.85,
           borderRadius: "8px",
-          padding: "16px"
+          padding: tokens.semantic.space.inset.lg
         }}
       >
         <Stack direction="column" gap="md">

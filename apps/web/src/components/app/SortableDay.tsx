@@ -32,6 +32,7 @@ export type SortableDayProps = {
 };
 
 // A real button, so keyboard sorting starts from it (dnd-kit's attributes and listeners)
+// eslint-disable-next-line @common-origin/prefer-component -- a drag handle: it takes dnd-kit's ref, listeners and touch-action, in the card's 28px lead column; IconButton documents none of these
 const Grip = styled.button`
   display: flex;
   align-items: center;

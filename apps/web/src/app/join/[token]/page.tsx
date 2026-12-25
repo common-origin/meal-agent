@@ -52,7 +52,7 @@ export default function JoinHouseholdPage() {
   const inviter = preview?.inviterEmail ?? 'someone';
 
   return (
-    <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+    <Box as="main" display="flex" alignItems="center" justifyContent="center" minHeight="100vh" p="2xl">
       <Box bg="surface.raised" border="default" borderRadius="lg" p="xl" style={{ maxWidth: '440px', width: '100%' }}>
         <Stack direction="column" gap="lg">
           {error && <Alert variant="error">{error}</Alert>}
@@ -108,6 +108,6 @@ export default function JoinHouseholdPage() {
           )}
         </Stack>
       </Box>
-    </main>
+    </Box>
   );
 }

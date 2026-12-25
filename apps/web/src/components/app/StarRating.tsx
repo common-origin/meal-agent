@@ -73,7 +73,7 @@ export default function StarRating({ rating, onChange, size = 'medium' }: StarRa
           style={{
             fontSize: size === 'small' ? '12px' : size === 'large' ? '18px' : '14px',
             color: tokens.semantic.color.text.muted,
-            marginLeft: '4px'
+            marginLeft: tokens.semantic.space[100]
           }}
         >
           {rating.toFixed(1)}

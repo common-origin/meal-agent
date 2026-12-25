@@ -27,9 +27,14 @@ export type DayCardProps = {
 
 const color = tokens.semantic.color;
 const space = tokens.semantic.space;
-const sm = tokens.base.breakpoint.sm;
+const sm = tokens.semantic.breakpoint.sm;
 const phone = `@media (max-width: calc(${sm} - 0.02px))`;
 const fromSm = `@media (min-width: ${sm})`;
+
+/** The body's first line: a meal title's (h5) line height, which the day's matches. */
+const FIRST_LINE = "1.75rem";
+/** Lifts a medium control so it's centred on the first line. */
+const controlLift = `calc((${FIRST_LINE} - ${tokens.semantic.size.control.md}) / 2)`;
 
 const PHONE_GRID: Record<DayCardLayout, ReturnType<typeof css>> = {
   meal: css`
@@ -91,9 +96,9 @@ const Frame = styled.article<{ $layout: DayCardLayout; $tone: DayCardTone }>`
     grid-template-areas: "lead day body actions";
     /* The day and the body's first line share a baseline */
     align-items: baseline;
-    /* Right is the top padding less the actions' -0.375rem lift (below), so the buttons sit
+    /* Right is the top padding less the actions' lift (below), so the buttons sit
        as far from the right edge as from the top */
-    padding: ${space[400]} calc(${space[400]} - 0.375rem) ${space[400]} ${space[100]};
+    padding: ${space[400]} calc(${space[400]} + ${controlLift}) ${space[400]} ${space[100]};
   }
 `;
 
@@ -103,8 +108,7 @@ const Lead = styled.div`
   /* Above a stretched title link, so the grip gets the press */
   position: relative;
   z-index: 1;
-  /* Centres a 40px control on the 28px first line */
-  margin-top: -0.375rem;
+  margin-top: ${controlLift};
   ${phone} {
     display: none;
   }
@@ -114,13 +118,12 @@ const Day = styled.p`
   grid-area: day;
   margin: 0;
   color: ${color.text.default};
-  font: ${tokens.semantic.typography.label};
+  font: ${tokens.semantic.typography.labelMedium};
 
   ${fromSm} {
     font-weight: 700;
     font-size: 1.125rem;
-    /* The meal title's (h5) line height */
-    line-height: 1.75rem;
+    line-height: ${FIRST_LINE};
   }
 `;
 
@@ -155,10 +158,6 @@ const Actions = styled.div<{ $layout: DayCardLayout }>`
   /* Above a stretched title link */
   position: relative;
   z-index: 1;
-  /* An open ⋮ menu also clears the next cards' actions */
-  &:has([aria-expanded="true"]) {
-    z-index: 2;
-  }
 
   ${phone} {
     ${({ $layout }) =>
@@ -173,7 +172,7 @@ const Actions = styled.div<{ $layout: DayCardLayout }>`
   }
   ${fromSm} {
     align-self: start;
-    margin-top: -0.375rem;
+    margin-top: ${controlLift};
   }
 `;
 
