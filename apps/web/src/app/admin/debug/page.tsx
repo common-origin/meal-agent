@@ -11,8 +11,14 @@ import {
   getRecentEvents
 } from "@/lib/analytics";
 import type { AnalyticsEvent } from "@/lib/analytics";
+import { useHydrated } from "@/lib/client/useHydrated";
 
+/** The events and the opt-out are in localStorage, so they're read only once hydrated (see useHydrated). */
 export default function DebugPage() {
+  return useHydrated() ? <AnalyticsDebug /> : <Typography>Loading…</Typography>;
+}
+
+function AnalyticsDebug() {
   const [events, setEvents] = useState<AnalyticsEvent[]>(getEvents());
   const [optOut, setOptOutState] = useState(isOptedOut());
   const [lastRefresh, setLastRefresh] = useState(new Date());
